@@ -1,199 +1,70 @@
-# SearXNG Helm Chart
+# searxng Helm Chart
 
 [![Docker Pulls](https://img.shields.io/docker/pulls/searxng/searxng.svg)](https://hub.docker.com/r/searxng/searxng/)
-[![CI](https://img.shields.io/github/checks-status/searxng/searxng/master?label=CI)](https://github.com/searxng/searxng/actions)
 
-[SearXNG](https://searxng.org) is a privacy-respecting metasearch engine. It aggregates results from
-other search engines while storing no user data and serving no ads.
+[SearXNG](https://searxng.org) is a privacy-respecting metasearch engine. This chart runs the official `searxng/searxng` image, with optional rate limiting backed by bundled or external Valkey.
 
-## Installation
+## Install
 
 ```bash
-helm repo add m11s https://m11s-io.github.io/helm-charts
-helm repo update
-helm install searxng m11s/searxng -n searxng --create-namespace -f values.yaml
-```
-
-SearXNG requires a secret key. Create it before installing:
-
-```bash
+kubectl create namespace searxng
 kubectl create secret generic searxng-secret -n searxng \
   --from-literal=secret-key="$(openssl rand -hex 32)"
-```
 
-Minimal working values:
+helm repo add m11s https://m11s-io.github.io/helm-charts
+helm install searxng m11s/searxng -n searxng -f values.yaml
+```
 
 ```yaml
 searxng:
-  baseURL: https://search.example.com
+  baseURL: https://search.example.com      # required
   existingSecret:
-    name: searxng-secret
+    name: searxng-secret                   # required; key: secret-key
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: gateway
+      namespace: gateway
+  hostnames: [search.example.com]
 ```
-
-## Configuration
-
-| Parameter | Description | Default |
-|---|---|---|
-| `hostUsers` | Set `spec.hostUsers` for user namespaces; requires cluster and runtime support | `null` |
-| `searxng.baseURL` | Public URL of this instance (required) | `""` |
-| `searxng.instanceName` | Instance name shown in the web UI | `SearXNG` |
-| `searxng.imageProxy` | Proxy image results instead of hotlinking them | `true` |
-| `searxng.publicInstance` | Enable hardening for publicly reachable instances | `false` |
-| `searxng.method` | HTTP method for search submission: `GET` or `POST` | `GET` |
-| `searxng.debug` | Enable debug mode (never on a public instance) | `false` |
-| `searxng.formats` | Response formats served: `html`, `csv`, `json`, `rss` | `[html]` |
-| `searxng.existingSecret.name` | Secret containing the instance secret key (required) | `""` |
-| `searxng.existingSecret.secretKeyKey` | Key in the secret holding `SEARXNG_SECRET` | `secret-key` |
-| `searxng.settings` | Free-form `settings.yml` fragment merged over chart defaults | `{}` |
-| `limiter.enabled` | Enable the bot-detection rate limiter (requires Valkey) | `false` |
-| `limiter.trustedProxies` | CIDRs whose `X-Forwarded-For` is trusted | `[127.0.0.0/8, ::1]` |
-| `limiter.ipv4Prefix` | Leading bits compared when grouping IPv4 clients | `32` |
-| `limiter.ipv6Prefix` | Leading bits compared when grouping IPv6 clients | `48` |
-| `limiter.linkToken` | Enable the `link_token` bot-detection method | `false` |
-| `limiter.passIP` | CIDRs granted unrestricted access | `[]` |
-| `limiter.blockIP` | CIDRs denied access outright | `[]` |
-| `limiter.extraConfig` | Raw TOML appended to `limiter.toml` | `""` |
-| `valkey.enabled` | Deploy the bundled Valkey subchart | `false` |
-| `valkey.url` | External Valkey URL, used when `valkey.enabled` is false | `""` |
-| `valkey.existingSecret.name` | Secret containing an external Valkey URL | `""` |
-| `persistence.enabled` | Mount a PVC at `/var/cache/searxng` for the favicon cache | `false` |
-| `persistence.size` | Requested volume size | `1Gi` |
-| `httpRoute.enabled` | Create a Gateway API HTTPRoute | `false` |
-| `httpRoute.parentRefs` | Gateways the HTTPRoute attaches to; required when enabled | `[]` |
-| `httpRoute.hostnames` | Hostnames the HTTPRoute matches | `[]` |
-| `networkPolicy.enabled` | Protect bundled Valkey with a NetworkPolicy | `true` |
-| `networkPolicy.extraIngress` | Additional raw NetworkPolicy ingress rules for bundled Valkey | `[]` |
-| `resources.requests.cpu` | Default CPU request | `100m` |
-| `resources.requests.memory` | Default memory request | `256Mi` |
-| `resources.limits.memory` | Default memory limit | `1Gi` |
 
 ## Settings
 
-The chart renders `/etc/searxng/settings.yml` from a small set of typed values on top of
-`use_default_settings: true`, so you inherit upstream's defaults and engine list. Anything not
-exposed as a typed value goes under `searxng.settings`, which is deep-merged over the chart's
-defaults:
+The chart renders `settings.yml` with `use_default_settings: true`, so upstream defaults and engines apply. A few common options have typed values (`searxng.instanceName`, `imageProxy`, `publicInstance`, `method`, `formats`, `debug`); anything else goes in `searxng.settings`, which is merged over them and wins on conflict:
 
 ```yaml
 searxng:
-  baseURL: https://search.example.com
-  existingSecret:
-    name: searxng-secret
   settings:
     search:
       safe_search: 1
       autocomplete: duckduckgo
-    ui:
-      default_theme: simple
-    engines:
-      - name: wikipedia
-        disabled: false
 ```
 
-`searxng.settings` wins over the typed values, so `searxng.settings.general.instance_name`
-overrides `searxng.instanceName`. See the [settings reference](https://docs.searxng.org/admin/settings/)
-for every available key.
-
-`SEARXNG_BASE_URL`, `SEARXNG_SECRET`, and `SEARXNG_VALKEY_URL` are injected as environment
-variables rather than written into the ConfigMap, keeping credentials out of it.
+See the [settings reference](https://docs.searxng.org/admin/settings/). The base URL, secret, and Valkey URL are passed as environment variables, not written to the ConfigMap.
 
 ## Rate limiting
 
-Rate limiting is disabled by default and requires bundled or external Valkey.
-To enable bundled Valkey:
+`limiter.enabled=true` requires Valkey; rendering fails without one. Either bundle it:
 
 ```yaml
 limiter:
   enabled: true
 valkey:
-  enabled: true
+  enabled: true     # official valkey-io/valkey-helm subchart; configure it under `valkey`
 ```
 
-The chart fails the render with an explicit message if `limiter.enabled` is set without a bundled
-or external Valkey.
+or point at your own with `valkey.url` (`valkey://host:6379/0`) or `valkey.existingSecret.name` (key `valkey-url`) for URLs with credentials.
 
-### Trusted proxies
+Behind a gateway, set `limiter.trustedProxies` to the source CIDRs SearXNG actually sees (proxy pods or nodes). If it's wrong, all users share one client IP and get throttled together. Other limiter options are in [`values.yaml`](values.yaml).
 
-Behind a gateway or ingress, set `limiter.trustedProxies` to the source CIDRs
-seen by SearXNG. These may be proxy pod or node addresses, depending on your
-network configuration. An incorrect value can cause all users to be throttled
-as one client.
-
-```yaml
-limiter:
-  enabled: true
-  trustedProxies:
-    - 10.10.0.0/16  # Replace with your proxy source CIDR.
-```
-
-### External Valkey
-
-To use a Valkey you already run, leave `valkey.enabled` at `false` and point the chart at it:
-
-```yaml
-limiter:
-  enabled: true
-valkey:
-  url: valkey://valkey.data.svc.cluster.local:6379/0
-```
-
-For a URL containing credentials, supply it through a Secret instead:
-
-```yaml
-valkey:
-  existingSecret:
-    name: valkey-credentials
-    urlKey: valkey-url
-```
-
-## Bundled Valkey
-
-`valkey.enabled: true` pulls in the [official valkey-io chart](https://github.com/valkey-io/valkey-helm)
-as a subchart. Configure it under the `valkey` key as usual:
-
-```yaml
-valkey:
-  enabled: true
-  persistence:
-    enabled: true
-    size: 1Gi
-  resources:
-    requests:
-      cpu: 50m
-      memory: 64Mi
-```
-
-## Routing
-
-The chart creates only an HTTPRoute. It does not create a Gateway, because Gateways are usually
-owned by the cluster/platform layer. If the Gateway is in another namespace, its listener must
-allow routes from the SearXNG namespace with Gateway API `allowedRoutes`.
-
-```yaml
-httpRoute:
-  enabled: true
-  parentRefs:
-    - name: internal-gw
-      namespace: gateway
-      sectionName: https
-      port: 443
-  hostnames:
-    - search.example.com
-```
+With bundled Valkey, `networkPolicy.enabled` (default `true`) only lets SearXNG and Valkey replicas reach port 6379; add other clients via `networkPolicy.extraIngress`.
 
 ## Persistence
 
-SearXNG writes a favicon cache to `/var/cache/searxng`. The chart mounts an `emptyDir` there by
-default, which is fine — the cache rebuilds itself. Enable `persistence` to keep it across restarts.
+The favicon cache at `/var/cache/searxng` is an `emptyDir` by default and rebuilds itself; set `persistence.enabled=true` to keep it.
 
-## NetworkPolicy
+## Links
 
-When bundled Valkey is enabled, the chart protects it by default: only SearXNG and Valkey
-replication peers may connect on TCP 6379. `networkPolicy.extraIngress` accepts additional raw
-`NetworkPolicyIngressRule` entries, for example a metrics scraper. Gateway, DNS, and upstream
-search-engine traffic is platform-specific and belongs in the deployment's platform policy.
-
-## Source
-
-- Chart: [github.com/m11s-io/helm-charts](https://github.com/m11s-io/helm-charts)
-- Upstream: [github.com/searxng/searxng](https://github.com/searxng/searxng)
+- Chart source: https://github.com/m11s-io/helm-charts
+- Upstream: https://github.com/searxng/searxng
+- Docs: https://docs.searxng.org

@@ -2,6 +2,11 @@
 
 [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/m11s)](https://artifacthub.io/packages/search?org=m11s)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+
+```bash
+helm repo add m11s https://m11s-io.github.io/helm-charts
+```
+
 | Chart | Description | Version |
 |-------|-------------|---------|
 | [comfyui](charts/comfyui/README.md) | ComfyUI for NVIDIA and AMD GPUs | [![Version](https://img.shields.io/badge/dynamic/yaml?url=https://raw.githubusercontent.com/m11s-io/helm-charts/main/charts/comfyui/Chart.yaml&label=&query=version&prefix=v)](https://artifacthub.io/packages/helm/m11s/comfyui) |

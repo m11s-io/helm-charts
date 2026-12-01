@@ -1,100 +1,68 @@
-# shlink
+# shlink Helm Chart
 
 [![Docker Pulls](https://img.shields.io/docker/pulls/shlinkio/shlink.svg)](https://hub.docker.com/r/shlinkio/shlink/)
-[![CI](https://img.shields.io/github/checks-status/shlinkio/shlink/develop?label=CI)](https://github.com/shlinkio/shlink/actions)
 
-Helm chart for [Shlink](https://shlink.io) — a self-hosted URL shortener.
+[Shlink](https://shlink.io) is a self-hosted URL shortener with a REST API. This chart runs the official `shlinkio/shlink` image and can optionally deploy the [Shlink Web Client](https://github.com/shlinkio/shlink-web-client).
 
-## Usage
+## Install
 
 ```bash
-helm upgrade --install shlink m11s/shlink \
+helm repo add m11s https://m11s-io.github.io/helm-charts
+helm install shlink m11s/shlink -n shlink --create-namespace \
   --set shlink.defaultDomain=s.example.com \
-  --set geolite.existingSecret.name=shlink-geolite
+  --set geolite.skipDownload=true
 ```
 
-## Configuration
+`shlink.defaultDomain` is required. For geolocation, drop `skipDownload` and set `geolite.existingSecret.name` to a Secret with a MaxMind license key (key `geolite-license-key`).
 
-### Required
+## Database
 
-| Key | Description |
-|-----|-------------|
-| `shlink.defaultDomain` | The short domain served by this instance (e.g. `s.example.com`) |
+SQLite is the default and lives on the `data` PVC at `/etc/shlink/data` (1Gi). That PVC also holds the GeoLite database and runtime files, and is annotated `helm.sh/resource-policy: keep`, so it survives `helm uninstall`.
 
-### Database
-
-Shlink supports two mutually exclusive backends — pick one:
-
-**Option A — SQLite (default, no external DB required)**
-
-SQLite stores data in `/etc/shlink/data`. Persistence is enabled by default
-through `data`:
-
-```yaml
-data:
-  enabled: true
-  size: 1Gi
-  storageClassName: null
-```
-
-The PVC is annotated `helm.sh/resource-policy: keep` so it survives `helm uninstall`.
-
-**Option B — External database (recommended for production)**
-
-Set `db.driver` to `postgres`, `mysql`, or `mssql` and point at your database server.
-The data PVC also holds GeoLite and runtime files; set `data.enabled: false`
-to use ephemeral storage for those files.
+For an external database:
 
 ```yaml
 db:
-  driver: postgres
-  host: postgres.dbs.svc
-  name: shlink
+  driver: postgres        # or mysql, mssql
+  host: postgres.db.svc
   user: shlink
   existingSecret:
-    name: shlink-db      # must contain key db-password
+    name: shlink-db       # key: db-password
 ```
 
-### GeoLite
+## Common options
 
-GeoLite is used for visitor geolocation. Supply a license key or skip the download:
+| Feature | Values |
+|---|---|
+| Seed an API key on first start | `initialApiKey.existingSecret.name` (key `initial-api-key`) |
+| Redis cache/locks | `redis.enabled`, `redis.servers`, `redis.existingSecret.*` |
+| Real-time updates | `mercure.publicHubUrl`, `mercure.existingSecret.*` |
+| Async messaging | `rabbitmq.*` |
+| Matomo tracking | `matomo.*` |
+| Redirect `/` and 404s | `redirects.baseUrl`, `redirects.regular404`, `redirects.invalidShortUrl` |
+| Real client IPs behind a proxy | `shlink.trustedProxies` |
+| Gateway API route | `httpRoute.enabled`, `httpRoute.parentRefs`, `httpRoute.hostnames` |
 
-```yaml
-geolite:
-  existingSecret:
-    name: shlink-geolite    # must contain key geolite-license-key
+Tracking, short-URL, and CORS options are documented in [`values.yaml`](values.yaml).
 
-# OR skip geolocation entirely:
-geolite:
-  skipDownload: true
-```
-
-### Initial API key
-
-```yaml
-initialApiKey:
-  existingSecret:
-    name: shlink-api-key    # must contain key initial-api-key
-```
-
-### Redis
+## Web client
 
 ```yaml
-redis:
+webClient:
   enabled: true
-  servers: redis://redis.cache.svc:6379
+  serverUrl: https://s.example.com        # API URL as the browser sees it; required
   existingSecret:
-    name: shlink-redis      # must contain keys redis-user, redis-password
+    name: shlink-api-key                  # optional; preconfigures the API key (key: initial-api-key)
+  httpRoute:
+    enabled: true
+    parentRefs: [{ name: gateway, namespace: gateway }]
+    hostnames: [shlink-admin.example.com]
 ```
 
-### HTTPRoute (Gateway API)
+The web client's image runs nginx as root by default (`webClient.securityContext: {}`). If you preconfigure the API key, anyone who can reach the web client can use it, so restrict access.
 
-```yaml
-httpRoute:
-  enabled: true
-  parentRefs:
-    - name: public-gateway
-      namespace: gateway
-  hostnames:
-    - s.example.com
-```
+## Links
+
+- Chart source: https://github.com/m11s-io/helm-charts
+- Upstream: https://github.com/shlinkio/shlink
+- Docs: https://shlink.io/documentation/

@@ -1,44 +1,41 @@
 # dub Helm Chart
 
 [![Docker Pulls](https://img.shields.io/docker/pulls/m11s/dub.svg)](https://hub.docker.com/r/m11s/dub/)
-[![CI](https://img.shields.io/github/checks-status/dubinc/dub/main?label=CI)](https://github.com/dubinc/dub/actions)
 
-[Dub](https://dub.co) is an open-source link management platform — short links, analytics, and team workspaces.
+[Dub](https://dub.co) is an open-source link management platform: short links, analytics, and team workspaces. This chart runs the `m11s/dub` image. See the upstream [self-hosting guide](https://dub.co/docs/self-hosting) for what each external service is used for.
 
-## Installation
+## Install
 
 ```bash
 helm repo add m11s https://m11s-io.github.io/helm-charts
-helm repo update
 helm install dub m11s/dub -n dub --create-namespace -f values.yaml
 ```
 
-## Configuration
-
-### Required
-
-| Key | Description |
-|-----|-------------|
-| `dub.appUrl` | Public URL of this Dub instance (e.g. `https://dub.example.com`) |
-| `auth.existingSecret.name` | Secret containing `NEXTAUTH_SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET` |
-| `db.existingSecret.name` | Secret containing `DATABASE_URL` (full MySQL connection string) |
-
-### Redis
-
-Dub requires a Redis-compatible store. Two options:
-
-**Option A — Upstash REST endpoint**
+Minimal values (all Secrets are created by you; key names are configurable under each `existingSecret`):
 
 ```yaml
+dub:
+  appUrl: https://dub.example.com     # required
+  # appDomain / shortDomain default to the appUrl host
+
+auth:
+  existingSecret:
+    name: dub-auth      # required; keys: nextauth-secret, encryption-key, cron-secret
+
+db:
+  existingSecret:
+    name: dub-db        # required; key database-url = MySQL connection string
+
 redis:
   upstash:
     restUrl: https://your-instance.upstash.io
     existingSecret:
-      name: dub-redis
-      tokenKey: upstash-redis-token
+      name: dub-redis   # key: upstash-redis-token
 ```
 
-**Option B — redis-http-proxy sidecar** (wraps a standard Redis as an Upstash-compatible REST endpoint)
+## Redis without Upstash
+
+Dub speaks the Upstash REST API. To use a plain Redis, enable the `redis-http-proxy` sidecar instead of `redis.upstash`:
 
 ```yaml
 redis:
@@ -46,99 +43,26 @@ redis:
     enabled: true
     connectionString: redis://redis.cache.svc:6379
     existingSecret:
-      name: dub-srh
-      tokenKey: srh-token
+      name: dub-srh     # key: srh-token
 ```
 
-### QStash (background jobs)
+## Optional services
 
-QStash enables webhooks, bulk imports, and cron jobs. Leave the secret unset to disable background jobs.
+Each is off until its Secret name (or host) is set. Defaults for keys are in [`values.yaml`](values.yaml).
 
-```yaml
-qstash:
-  url: https://qstash.upstash.io
-  existingSecret:
-    name: dub-qstash
-    tokenKey: qstash-token
-    currentSigningKeyKey: qstash-current-signing-key
-    nextSigningKeyKey: qstash-next-signing-key
-```
+| Feature | Values |
+|---|---|
+| Background jobs (webhooks, bulk imports, cron) | `qstash.url`, `qstash.existingSecret.*` |
+| Email | `email.resend.existingSecret.*` or `email.smtp.*` |
+| S3-compatible storage | `storage.endpoint`, `storage.baseUrl`, `storage.publicBucket`, `storage.privateBucket`, `storage.existingSecret.*` |
+| Analytics | `tinybird.apiUrl`, `tinybird.existingSecret.*` |
+| PlanetScale HTTP driver | `db.existingSecret.planetscaleUrlKey` |
+| Gateway API route | `httpRoute.enabled`, `httpRoute.parentRefs`, `httpRoute.hostnames` |
+| NetworkPolicy | `networkPolicy.enabled`, plus gateway/database namespaces |
 
-### Email
+Arbitrary extra environment goes in `env`, `extraEnv`, or `extraEnvFrom`.
 
-```yaml
-# Resend (preferred)
-email:
-  resend:
-    existingSecret:
-      name: dub-email
-      apiKeyKey: resend-api-key
+## Links
 
-# SMTP fallback
-email:
-  smtp:
-    host: smtp.example.com
-    port: 587
-    user: dub@example.com
-    existingSecret:
-      name: dub-smtp
-      passwordKey: smtp-password
-```
-
-### Storage (S3-compatible)
-
-```yaml
-storage:
-  endpoint: https://s3.example.com
-  baseUrl: https://assets.example.com
-  publicBucket: dub-public
-  privateBucket: dub-private
-  existingSecret:
-    name: dub-storage
-    accessKeyIdKey: storage-access-key-id
-    secretAccessKeyKey: storage-secret-access-key
-```
-
-### Tinybird (analytics)
-
-```yaml
-tinybird:
-  apiUrl: https://api.tinybird.co
-  existingSecret:
-    name: dub-tinybird
-    apiKeyKey: tinybird-api-key
-```
-
-### HTTPRoute (Gateway API)
-
-```yaml
-httpRoute:
-  enabled: true
-  parentRefs:
-    - name: public-gateway
-      namespace: gateway
-  hostnames:
-    - dub.example.com
-```
-
-## Parameters
-
-| Parameter | Description | Default |
-|---|---|---|
-| `replicaCount` | Number of pod replicas | `1` |
-| `service.type` | Kubernetes Service type | `ClusterIP` |
-| `service.port` | Port the Service listens on | `3000` |
-| `httpRoute.enabled` | Enable a Gateway API HTTPRoute | `false` |
-| `httpRoute.parentRefs` | Gateways the HTTPRoute attaches to; required when enabled | `[]` |
-| `httpRoute.hostnames` | Hostnames the HTTPRoute matches | `[]` |
-| `resources.requests.cpu` | CPU request | `100m` |
-| `resources.requests.memory` | Memory request | `512Mi` |
-| `resources.limits.memory` | Memory limit | `1Gi` |
-| `env` | Extra non-sensitive environment variables | `{}` |
-| `extraEnv` | Extra env var objects (name/value or name/valueFrom) | `[]` |
-| `extraEnvFrom` | Extra envFrom sources (configMapRef, secretRef) | `[]` |
-
-## Source
-
-- Chart: [github.com/m11s-io/helm-charts](https://github.com/m11s-io/helm-charts)
-- Upstream: [github.com/dubinc/dub](https://github.com/dubinc/dub)
+- Chart source: https://github.com/m11s-io/helm-charts
+- Upstream: https://github.com/dubinc/dub

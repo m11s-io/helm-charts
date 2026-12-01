@@ -1,92 +1,51 @@
-# Fider Helm Chart
+# fider Helm Chart
 
 [![Docker Pulls](https://img.shields.io/docker/pulls/getfider/fider.svg)](https://hub.docker.com/r/getfider/fider/)
-[![CI](https://img.shields.io/github/checks-status/getfider/fider/main?label=CI)](https://github.com/getfider/fider/actions)
 
-[Fider](https://fider.io) is a self-hosted user feedback platform that helps teams collect, organize, and prioritize feedback.
+[Fider](https://fider.io) is a self-hosted feedback board for collecting and voting on feature requests. This chart runs the official `getfider/fider` image against an external PostgreSQL.
 
-## Installation
+## Install
 
 ```bash
 helm repo add m11s https://m11s-io.github.io/helm-charts
-helm repo update
 helm install fider m11s/fider -n fider --create-namespace -f values.yaml
 ```
 
-## Configuration
-
-| Parameter | Description | Default |
-|---|---|---|
-| `hostUsers` | Set `spec.hostUsers` for user namespaces; requires cluster and runtime support | `null` |
-| `fider.hostMode` | Host mode: `single` or `multi` | `single` |
-| `fider.baseURL` | Public URL of this Fider instance (required when `hostMode=single`) | `""` |
-| `fider.hostDomain` | Base domain for multi-tenant subdomain routing (required when `hostMode=multi`) | `""` |
-| `fider.logLevel` | Log level | `INFO` |
-| `fider.existingSecret.name` | Secret containing JWT secret | `""` |
-| `fider.existingSecret.jwtSecretKey` | Key in secret for JWT secret | `jwt-secret` |
-| `db.existingSecret.name` | Secret containing database URL | `""` |
-| `db.existingSecret.urlKey` | Key in secret for database URL | `database-url` |
-| `db.maxIdleConns` | Max idle DB connections | `2` |
-| `db.maxOpenConns` | Max open DB connections | `4` |
-| `blobStorage.type` | Blob storage backend: `sql`, `s3`, or `fs` | `sql` |
-| `email.noreply` | From address for outgoing email | `""` |
-| `email.smtp.enabled` | Enable SMTP | `false` |
-| `email.smtp.host` | SMTP host | `""` |
-| `email.smtp.port` | SMTP port | `587` |
-| `httpRoute.enabled` | Create a Gateway API HTTPRoute | `false` |
-| `httpRoute.parentRefs` | Gateways the HTTPRoute attaches to; required when enabled | `[]` |
-| `httpRoute.hostnames` | Hostnames the HTTPRoute matches | `[]` |
-| `resources.requests.cpu` | Default CPU request | `100m` |
-| `resources.requests.memory` | Default memory request | `128Mi` |
-| `resources.limits.memory` | Default memory limit | `512Mi` |
-
-## Host modes
-
-Fider supports two deployment models controlled by `fider.hostMode`.
-
-### Single-tenant (`hostMode: single`)
-
-One Fider instance serves one feedback board at a fixed URL. This is the default.
+Minimal values (Secrets are created by you):
 
 ```yaml
 fider:
-  hostMode: single
-  baseURL: https://feedback.mycompany.com
+  baseURL: https://feedback.example.com
+  existingSecret:
+    name: fider-auth        # key: jwt-secret
+db:
+  existingSecret:
+    name: fider-db          # key: database-url, e.g. postgres://user:pass@host:5432/fider?sslmode=disable
+email:
+  noreply: noreply@example.com
+  smtp:
+    enabled: true
+    host: smtp.example.com
+    existingSecret:
+      enabled: true
+      name: fider-smtp      # keys: username, password
 ```
 
-The `fider.hostDomain` field is ignored in single mode.
+Email can instead use `email.mailgun.*` or `email.awsses.*`; OAuth login uses `oauth.{google,github,facebook}.existingSecret.*`. Key names and other options are in [`values.yaml`](values.yaml).
 
-### Multi-tenant (`hostMode: multi`)
+## Uploads
 
-One Fider instance hosts many independent feedback boards. Each board is identified by its hostname. `fider.hostDomain` is **required** in this mode — it tells Fider which base domain it owns.
+`blobStorage.type` is `sql` (in Postgres, default), `s3`, or `fs`. For `s3`, set `blobStorage.s3.bucket`, `endpointURL`, `region`, and `existingSecret.name`. The chart mounts no volume for `fs`, so prefer `sql` or `s3`.
 
-Subdomain tenants use `<slug>.<hostDomain>`; custom domains are matched against
-tenant records. `baseURL` is not required in multi mode.
+## Multi-tenant mode
+
+With `fider.hostMode: multi`, one instance serves many boards, each matched by `Host` header: `<slug>.<hostDomain>` or a custom domain stored on the tenant. `fider.hostDomain` is required and `baseURL` is ignored; the chart sets `BASE_URL` to `https://login.<hostDomain>` and adds that hostname to the HTTPRoute automatically.
 
 ```yaml
 fider:
   hostMode: multi
   hostDomain: feedback.example.com
-  existingSecret:
-    name: fider-credentials
-    jwtSecretKey: jwt-secret
 
-db:
-  existingSecret:
-    name: fider-db-credentials
-    urlKey: database-url
-```
-
-#### Custom domain tenants
-
-To route a custom domain (e.g. `feedback.acme.io`) to the right tenant, point the domain's DNS to your ingress/gateway and configure a hostname rule that forwards to the Fider service. Fider matches the `Host` header to the tenant record in its database — no extra chart config is needed beyond `hostMode: multi`.
-
-#### Wildcard ingress for subdomain tenants
-
-For subdomain tenants, configure a wildcard hostname (e.g. `*.feedback.example.com`) on your HTTPRoute or Ingress so all subdomain requests reach Fider.
-When `fider.hostMode` is `multi` and chart-managed `httpRoute` is enabled, the chart automatically adds `login.<fider.hostDomain>` to the HTTPRoute hostnames for upstream Fider's host-wide signup/OAuth flow.
-
-```yaml
 httpRoute:
   enabled: true
   parentRefs:
@@ -94,13 +53,12 @@ httpRoute:
       namespace: gateway
   hostnames:
     - "*.feedback.example.com"
-    - "feedback.acme.io"        # custom domain tenant
-    - "feedback.other-client.com"  # another custom domain tenant
+    - feedback.customer.example   # custom-domain tenant
 ```
 
-The chart creates only an HTTPRoute. It does not create a Gateway, because Gateways are usually owned by the cluster/platform layer. If the Gateway is in another namespace, its listener must allow routes from the Fider namespace with Gateway API `allowedRoutes`.
+The chart creates only the HTTPRoute, not a Gateway. A Gateway in another namespace must allow routes from Fider's namespace (`allowedRoutes`).
 
-## Source
+## Links
 
-- Chart: [github.com/m11s-io/helm-charts](https://github.com/m11s-io/helm-charts)
-- Upstream: [github.com/getfider/fider](https://github.com/getfider/fider)
+- Chart source: https://github.com/m11s-io/helm-charts
+- Upstream: https://github.com/getfider/fider
