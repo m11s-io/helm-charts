@@ -6762,6 +6762,41 @@ entries:
         fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
         url: https://keys.openpgp.org/search?q=hello%40m11s.io
     apiVersion: v2
+    appVersion: v0.40.0
+    created: "2026-12-01T09:38:06.962665387Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    description: Deploy Fider, a self-hosted user feedback platform
+    digest: be8b0b91ab40594e21b7c0162028796cff6e30b78f2961b37c90402d549235e3
+    home: https://fider.io
+    icon: https://raw.githubusercontent.com/getfider/fider/main/favicon.png
+    maintainers:
+    - name: m11s
+      url: https://m11s.io
+    name: fider
+    sources:
+    - https://github.com/getfider/fider
+    - https://github.com/m11s-io/helm-charts
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/fider-0.5.3/fider-0.5.3.tgz
+    version: 0.5.3
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: fixed
+          description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
+      artifacthub.io/images: |
+        - name: fider
+          image: getfider/fider:v0.38.2
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/getfider/fider
+      artifacthub.io/signKey: |
+        fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
+        url: https://keys.openpgp.org/search?q=hello%40m11s.io
+    apiVersion: v2
     appVersion: v0.38.2
     created: "2026-11-03T14:30:26.210829736Z"
     dependencies:
@@ -9477,4 +9512,4 @@ entries:
     urls:
     - https://github.com/m11s-io/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-01T09:37:31.722583027Z"
+generated: "2026-12-01T09:38:06.962992074Z"
