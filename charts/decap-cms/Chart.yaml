@@ -2,7 +2,7 @@ apiVersion: v2
 name: decap-cms
 description: Deploy a multi-tenant Decap CMS with optional S3 or MinIO uploads, served by path prefix
 type: application
-version: 0.5.2
+version: 0.5.3
 # renovate: datasource=docker depName=m11s/decap-cms
 appVersion: "0.2.11-s3"
 home: https://decapcms.org
@@ -27,12 +27,10 @@ annotations:
     - name: source
       url: https://github.com/decaporg/decap-cms
   artifacthub.io/changes: |-
+    - kind: removed
+      description: "Drop the undocumented tenants[].hostname fallback for HTTPRoute hostnames; set httpRoute.hostnames."
     - kind: fixed
-      description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
-    - kind: fixed
-      description: "Pin maintained images by digest and track image rebuilds through Renovate."
-    - kind: fixed
-      description: "Encode uploaded object URLs so filenames with spaces render correctly in Markdown"
+      description: "Correct NOTES.txt for path-based tenants."
 
 dependencies:
   - name: m11s-common

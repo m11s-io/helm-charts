@@ -4,5 +4,5 @@ Decap CMS has been deployed.
 HTTPRoute hostnames:
 {{ include "decap-cms.httpRouteHostnames" . }}
 {{- else }}
-Expose the service with an HTTPRoute or Ingress that preserves the tenant Host header.
+Expose the service with an HTTPRoute or Ingress; tenants are served at /<slug>/.
 {{- end }}

@@ -8,14 +8,6 @@
         "blobStorage": {
             "type": "object",
             "properties": {
-                "fs": {
-                    "type": "object",
-                    "properties": {
-                        "path": {
-                            "type": "string"
-                        }
-                    }
-                },
                 "s3": {
                     "type": "object",
                     "properties": {

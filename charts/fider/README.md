@@ -35,7 +35,7 @@ Email can instead use `email.mailgun.*` or `email.awsses.*`; OAuth login uses `o
 
 ## Uploads
 
-`blobStorage.type` is `sql` (in Postgres, default), `s3`, or `fs`. For `s3`, set `blobStorage.s3.bucket`, `endpointURL`, `region`, and `existingSecret.name`. The chart mounts no volume for `fs`, so prefer `sql` or `s3`.
+`blobStorage.type` is `sql` (in Postgres, default) or `s3`. For `s3`, set `blobStorage.s3.bucket`, `endpointURL`, `region`, and `existingSecret.name`.
 
 ## Multi-tenant mode
 

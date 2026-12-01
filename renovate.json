@@ -42,10 +42,10 @@
       "customType": "regex",
       "description": "Keep Artifact Hub image references synchronized with chart values",
       "managerFilePatterns": [
-        "/^charts\\/(comfyui|decap-cms|dub)\\/Chart\\.yaml$/"
+        "/^charts\\/[^/]+\\/Chart\\.yaml$/"
       ],
       "matchStrings": [
-        "image: (?<depName>m11s/(?:comfyui|comfy-mcp|decap-cms|s3-upload-proxy|redis-http-proxy)):(?<currentValue>[^\\s@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?"
+        "image: (?<depName>[^\\s:@]+):(?<currentValue>[^\\s@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?"
       ],
       "datasourceTemplate": "docker",
       "depTypeTemplate": "chart-image",

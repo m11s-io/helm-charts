@@ -46,10 +46,12 @@ tests:
           errorMessage: fider.hostMode must be either single or multi
 
   - it: uses appVersion by default for the image
+    chart:
+      appVersion: v9.9.9
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: getfider/fider:v0.38.2
+          value: getfider/fider:v9.9.9
 
   - it: respects a configured primary image tag
     set:

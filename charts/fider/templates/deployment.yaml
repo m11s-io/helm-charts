@@ -109,9 +109,6 @@ spec:
                 secretKeyRef:
                   name: {{ required "blobStorage.s3.existingSecret.name is required when blobStorage.type is s3" .Values.blobStorage.s3.existingSecret.name }}
                   key: {{ .Values.blobStorage.s3.existingSecret.secretAccessKeyKey }}
-            {{- else if eq .Values.blobStorage.type "fs" }}
-            - name: BLOB_STORAGE_FS_PATH
-              value: {{ .Values.blobStorage.fs.path | quote }}
             {{- end }}
             - name: EMAIL_NOREPLY
               value: {{ required "email.noreply is required" .Values.email.noreply | quote }}

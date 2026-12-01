@@ -2,7 +2,7 @@ apiVersion: v2
 name: shlink
 description: Deploy Shlink, a self-hosted URL shortener
 type: application
-version: 0.4.3
+version: 0.4.4
 # renovate: datasource=docker depName=shlinkio/shlink
 appVersion: "5.1.8"
 home: https://shlink.io
@@ -28,12 +28,8 @@ annotations:
     - name: docs
       url: https://shlink.io/documentation/install-docker-image/
   artifacthub.io/changes: |-
-    - kind: fixed
-      description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
     - kind: changed
-      description: "Bump Shlink to 5.1.6"
-    - kind: fixed
-      description: "Fix service selector to exclude web-client pods (app.kubernetes.io/component: api)"
+      description: "Bump Shlink to 5.1.8."
 
 dependencies:
   - name: m11s-common

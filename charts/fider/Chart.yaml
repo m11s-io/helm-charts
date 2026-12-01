@@ -2,7 +2,7 @@ apiVersion: v2
 name: fider
 description: Deploy Fider, a self-hosted user feedback platform
 type: application
-version: 0.5.3
+version: 0.5.4
 # renovate: datasource=docker depName=getfider/fider
 appVersion: "v0.40.0"
 home: https://fider.io
@@ -19,13 +19,15 @@ annotations:
     url: https://keys.openpgp.org/search?q=hello%40m11s.io
   artifacthub.io/images: |
     - name: fider
-      image: getfider/fider:v0.38.2
+      image: getfider/fider:v0.40.0
   artifacthub.io/links: |
     - name: source
       url: https://github.com/getfider/fider
   artifacthub.io/changes: |-
     - kind: fixed
-      description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
+      description: "Sync the Artifact Hub image annotation with appVersion v0.40.0."
+    - kind: removed
+      description: "Drop blobStorage.type fs: the chart mounts no volume, so files were lost on restart. Use sql or s3."
 
 dependencies:
   - name: m11s-common
