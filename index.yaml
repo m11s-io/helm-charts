@@ -6182,6 +6182,49 @@ entries:
         - name: dub
           image: m11s/dub:0.1.0
         - name: redis-http-proxy
+          image: m11s/redis-http-proxy:0.1.0@sha256:872076e10e121a1351474c2d3d7e988a64fff955b0314fe635b511404e6a475a
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/dubinc/dub
+        - name: docs
+          url: https://dub.co/docs/self-hosting
+      artifacthub.io/signKey: |
+        fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
+        url: https://keys.openpgp.org/search?q=hello%40m11s.io
+    apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-01T09:37:31.722260589Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    description: Deploy Dub, a self-hosted link management platform
+    digest: be2efb82625316e22ffbd28b55059320e68d460e8d3ba149ccc00792a850890a
+    home: https://dub.co
+    icon: https://assets.dub.co/brand/logo.svg
+    maintainers:
+    - name: m11s
+      url: https://m11s.io
+    name: dub
+    sources:
+    - https://github.com/dubinc/dub
+    - https://github.com/m11s-io/helm-charts
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/dub-0.3.4/dub-0.3.4.tgz
+    version: 0.3.4
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: fixed
+          description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
+        - kind: fixed
+          description: "Pin maintained images by digest and track image rebuilds through Renovate."
+        - kind: added
+          description: "Initial chart release"
+      artifacthub.io/images: |
+        - name: dub
+          image: m11s/dub:0.1.0
+        - name: redis-http-proxy
           image: m11s/redis-http-proxy:0.1.0@sha256:2bd1a7900ad53593835b4e4e9b1fbe3b56f28a38f8b1e188e2e1d2ae2fc232ac
       artifacthub.io/links: |
         - name: source
@@ -9434,4 +9477,4 @@ entries:
     urls:
     - https://github.com/m11s-io/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-01T09:37:10.695937272Z"
+generated: "2026-12-01T09:37:31.722583027Z"
