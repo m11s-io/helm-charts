@@ -5164,6 +5164,47 @@ entries:
   decap-cms:
   - annotations:
       artifacthub.io/changes: |-
+        - kind: removed
+          description: "Drop the undocumented tenants[].hostname fallback for HTTPRoute hostnames; set httpRoute.hostnames."
+        - kind: fixed
+          description: "Correct NOTES.txt for path-based tenants."
+      artifacthub.io/images: |
+        - name: decap-cms
+          image: m11s/decap-cms:0.2.11-s3
+        - name: s3-upload-proxy
+          image: m11s/s3-upload-proxy:0.1.3@sha256:d4178f7181e2927ea51a7c93470e26a08ac9134a56a82dc173aeb37968e68071
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/decaporg/decap-cms
+      artifacthub.io/signKey: |
+        fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
+        url: https://keys.openpgp.org/search?q=hello%40m11s.io
+    apiVersion: v2
+    appVersion: 0.2.11-s3
+    created: "2026-12-01T10:55:02.231601342Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    description: Deploy a multi-tenant Decap CMS with optional S3 or MinIO uploads,
+      served by path prefix
+    digest: a41525533f22c9ef316631e345afb8817382a0fcc2c63ce3087665ac5f4a9fa4
+    home: https://decapcms.org
+    icon: https://decapcms.org/img/decap-logo.svg
+    maintainers:
+    - name: m11s
+      url: https://m11s.io
+    name: decap-cms
+    sources:
+    - https://github.com/decaporg/decap-cms
+    - https://github.com/m11s-io/docker-images
+    - https://github.com/m11s-io/helm-charts
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/decap-cms-0.5.3/decap-cms-0.5.3.tgz
+    version: 0.5.3
+  - annotations:
+      artifacthub.io/changes: |-
         - kind: fixed
           description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
         - kind: fixed
@@ -6795,6 +6836,43 @@ entries:
   - annotations:
       artifacthub.io/changes: |-
         - kind: fixed
+          description: "Sync the Artifact Hub image annotation with appVersion v0.40.0."
+        - kind: removed
+          description: "Drop blobStorage.type fs: the chart mounts no volume, so files were lost on restart. Use sql or s3."
+      artifacthub.io/images: |
+        - name: fider
+          image: getfider/fider:v0.40.0
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/getfider/fider
+      artifacthub.io/signKey: |
+        fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
+        url: https://keys.openpgp.org/search?q=hello%40m11s.io
+    apiVersion: v2
+    appVersion: v0.40.0
+    created: "2026-12-01T10:55:02.516284636Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    description: Deploy Fider, a self-hosted user feedback platform
+    digest: 18cbe5ddfc8bbe3b7d0957a6510dc9505b8483f4f715b17279be753e044f7591
+    home: https://fider.io
+    icon: https://raw.githubusercontent.com/getfider/fider/main/favicon.png
+    maintainers:
+    - name: m11s
+      url: https://m11s.io
+    name: fider
+    sources:
+    - https://github.com/getfider/fider
+    - https://github.com/m11s-io/helm-charts
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/fider-0.5.4/fider-0.5.4.tgz
+    version: 0.5.4
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: fixed
           description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
       artifacthub.io/images: |
         - name: fider
@@ -8244,6 +8322,45 @@ entries:
   shlink:
   - annotations:
       artifacthub.io/changes: |-
+        - kind: changed
+          description: "Bump Shlink to 5.1.8."
+      artifacthub.io/images: |
+        - name: shlink
+          image: shlinkio/shlink:5.1.8
+        - name: shlink-web-client
+          image: shlinkio/shlink-web-client:stable
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/shlinkio/shlink
+        - name: docs
+          url: https://shlink.io/documentation/install-docker-image/
+      artifacthub.io/signKey: |
+        fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
+        url: https://keys.openpgp.org/search?q=hello%40m11s.io
+    apiVersion: v2
+    appVersion: 5.1.8
+    created: "2026-12-01T10:55:02.954056585Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    description: Deploy Shlink, a self-hosted URL shortener
+    digest: 9d8519927a7b97fbf4cb3a99dd85363aaa2948604e5f06515734ed3413128bc6
+    home: https://shlink.io
+    icon: https://shlink.io/images/shlink-logo-blue.svg
+    maintainers:
+    - name: m11s
+      url: https://m11s.io
+    name: shlink
+    sources:
+    - https://github.com/shlinkio/shlink
+    - https://github.com/m11s-io/helm-charts
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/shlink-0.4.4/shlink-0.4.4.tgz
+    version: 0.4.4
+  - annotations:
+      artifacthub.io/changes: |-
         - kind: fixed
           description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
         - kind: changed
@@ -9556,4 +9673,4 @@ entries:
     urls:
     - https://github.com/m11s-io/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-01T09:38:46.73195217Z"
+generated: "2026-12-01T10:55:03.081773975Z"
