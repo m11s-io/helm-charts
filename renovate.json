@@ -14,6 +14,14 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "ComfyUI ROCm example image: the CI values file has no repository and is not a values.yaml",
+      "managerFilePatterns": ["/^charts/comfyui/ci/rocm-values\\.yaml$/"],
+      "matchStrings": ["tag: (?<currentValue>\\S+-rocm)\\s+digest: (?<currentDigest>sha256:[a-f0-9]{64})"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "m11s/comfyui"
+    },
+    {
+      "customType": "regex",
       "description": "Chart appVersion annotated with Renovate hints",
       "managerFilePatterns": [
         "/^charts/.+/Chart\\.yaml$/"
