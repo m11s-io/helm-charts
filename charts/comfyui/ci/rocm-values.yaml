@@ -1,7 +1,7 @@
 # Published ROCm image. Adapt placement to the target AMD GPU node.
 image:
   repository: m11s/comfyui
-  tag: "0.47.0-rocm@sha256:05eb065ed305af72f2e91aabe0c158d3c017a9871ff9d6e2f19a8fab120ca256"
+  tag: "0.47.0-rocm@sha256:09ab64ade3cd1023026b9d41f67fffb99c8b8649c99554f7d6c0b70b4e8b9bc0"
 
 runtimeClassName: ""
 nodeSelector:

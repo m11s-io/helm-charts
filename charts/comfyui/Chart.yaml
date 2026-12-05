@@ -2,7 +2,7 @@ apiVersion: v2
 name: comfyui
 description: Deploy ComfyUI, a node-based visual AI engine for image and video generation on GPU nodes
 type: application
-version: 0.14.5
+version: 0.14.6
 # renovate: datasource=docker depName=m11s/comfyui
 appVersion: "0.47.0-cuda"
 home: https://github.com/comfyanonymous/ComfyUI
@@ -21,9 +21,9 @@ annotations:
     url: https://keys.openpgp.org/search?q=hello%40m11s.io
   artifacthub.io/images: |
     - name: comfyui
-      image: m11s/comfyui:0.47.0-cuda@sha256:f483bba6010d617b84c972094bfa3ffed20703ed2e12294d60c77df3729d1751
+      image: m11s/comfyui:0.47.0-cuda@sha256:8c6c756a3f7822a4e1b22f42c5d4a0de171d169453ecd1c16ca56930bbc720af
     - name: comfy-mcp
-      image: m11s/comfy-mcp:0.11.0@sha256:b873346646f1ee6d799dba686a87a053ac7b772993991fa1dccf1712ba3175b1
+      image: m11s/comfy-mcp:0.11.0@sha256:16a3fff3acb44b772eec1c2d73f58458f06add382d39f35da016c0d98529b737
   artifacthub.io/links: |
     - name: source
       url: https://github.com/comfyanonymous/ComfyUI
