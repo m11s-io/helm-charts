@@ -2,7 +2,7 @@ apiVersion: v2
 name: decap-cms
 description: Deploy a multi-tenant Decap CMS with optional S3 or MinIO uploads, served by path prefix
 type: application
-version: 0.5.4
+version: 0.5.5
 # renovate: datasource=docker depName=m11s/decap-cms
 appVersion: "0.2.11-s3"
 home: https://decapcms.org
@@ -22,7 +22,7 @@ annotations:
     - name: decap-cms
       image: m11s/decap-cms:0.2.11-s3
     - name: s3-upload-proxy
-      image: m11s/s3-upload-proxy:0.1.4@sha256:d567067e575e2987021a40b8e615e2fb31612a0456d22acfe22d1b7c7d516aba
+      image: m11s/s3-upload-proxy:0.1.4@sha256:94bb702963b0bd05d00d75e72ede9ec2bd5df8ce7244c25fb09fb71a8903dd52
   artifacthub.io/links: |
     - name: source
       url: https://github.com/decaporg/decap-cms
