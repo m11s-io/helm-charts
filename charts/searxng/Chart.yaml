@@ -2,7 +2,7 @@ apiVersion: v2
 name: searxng
 description: Deploy SearXNG, a privacy-respecting metasearch engine
 type: application
-version: 0.4.4
+version: 0.4.5
 # renovate: datasource=docker depName=searxng/searxng
 appVersion: "2026.10.27-cb74e7f81"
 home: https://searxng.org
@@ -30,7 +30,7 @@ annotations:
     - name: searxng
       image: searxng/searxng:2026.10.27-cb74e7f81
     - name: valkey
-      image: docker.io/valkey/valkey:9.1.3
+      image: docker.io/valkey/valkey:9.2.0
   artifacthub.io/links: |
     - name: source
       url: https://github.com/searxng/searxng
