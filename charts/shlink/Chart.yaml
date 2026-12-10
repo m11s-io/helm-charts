@@ -2,9 +2,9 @@ apiVersion: v2
 name: shlink
 description: Deploy Shlink, a self-hosted URL shortener
 type: application
-version: 0.4.4
+version: 0.4.5
 # renovate: datasource=docker depName=shlinkio/shlink
-appVersion: "5.1.8"
+appVersion: "5.1.9"
 home: https://shlink.io
 icon: https://shlink.io/images/shlink-logo-blue.svg
 sources:
@@ -19,7 +19,7 @@ annotations:
     url: https://keys.openpgp.org/search?q=hello%40m11s.io
   artifacthub.io/images: |
     - name: shlink
-      image: shlinkio/shlink:5.1.8
+      image: shlinkio/shlink:5.1.9
     - name: shlink-web-client
       image: shlinkio/shlink-web-client:stable
   artifacthub.io/links: |
