@@ -7749,6 +7749,54 @@ entries:
         - name: searxng
           image: searxng/searxng:2026.10.27-cb74e7f81
         - name: valkey
+          image: docker.io/valkey/valkey:9.2.1
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/searxng/searxng
+        - name: docs
+          url: https://docs.searxng.org/
+      artifacthub.io/signKey: |
+        fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
+        url: https://keys.openpgp.org/search?q=hello%40m11s.io
+    apiVersion: v2
+    appVersion: 2026.10.27-cb74e7f81
+    created: "2026-12-20T10:32:12.889068691Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://valkey.io/valkey-helm/
+      version: 1.0.0
+    description: Deploy SearXNG, a privacy-respecting metasearch engine
+    digest: 59c12b4366a75f9a738e891ade01e393b564e32403fc2311c6cb3f5b7d9fb933
+    home: https://searxng.org
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/searxng.svg
+    maintainers:
+    - name: m11s
+      url: https://m11s.io
+    name: searxng
+    sources:
+    - https://github.com/searxng/searxng
+    - https://github.com/m11s-io/helm-charts
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/searxng-0.4.5/searxng-0.4.5.tgz
+    version: 0.4.5
+  - annotations:
+      artifacthub.io/category: networking
+      artifacthub.io/changes: |-
+        - kind: fixed
+          description: "Correct the Artifact Hub image annotation and synchronize image metadata with chart defaults."
+        - kind: fixed
+          description: "Disable ServiceAccount token automount; SearXNG never calls the Kubernetes API"
+        - kind: added
+          description: "Initial chart release"
+      artifacthub.io/images: |
+        - name: searxng
+          image: searxng/searxng:2026.10.27-cb74e7f81
+        - name: valkey
           image: docker.io/valkey/valkey:9.1.2
       artifacthub.io/links: |
         - name: source
@@ -9891,4 +9939,4 @@ entries:
     urls:
     - https://github.com/m11s-io/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-07T19:47:13.732882051Z"
+generated: "2026-12-20T10:32:12.889337561Z"
