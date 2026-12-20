@@ -8592,6 +8592,45 @@ entries:
           description: "Bump Shlink to 5.1.8."
       artifacthub.io/images: |
         - name: shlink
+          image: shlinkio/shlink:5.1.9
+        - name: shlink-web-client
+          image: shlinkio/shlink-web-client:stable
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/shlinkio/shlink
+        - name: docs
+          url: https://shlink.io/documentation/install-docker-image/
+      artifacthub.io/signKey: |
+        fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
+        url: https://keys.openpgp.org/search?q=hello%40m11s.io
+    apiVersion: v2
+    appVersion: 5.1.9
+    created: "2026-12-20T10:32:40.821026263Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    description: Deploy Shlink, a self-hosted URL shortener
+    digest: 82e16dcf4c55d2ebd0f1468dfeec3e159d9743f1b56647ae063ec0d0263156b5
+    home: https://shlink.io
+    icon: https://shlink.io/images/shlink-logo-blue.svg
+    maintainers:
+    - name: m11s
+      url: https://m11s.io
+    name: shlink
+    sources:
+    - https://github.com/shlinkio/shlink
+    - https://github.com/m11s-io/helm-charts
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/shlink-0.4.5/shlink-0.4.5.tgz
+    version: 0.4.5
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
+          description: "Bump Shlink to 5.1.8."
+      artifacthub.io/images: |
+        - name: shlink
           image: shlinkio/shlink:5.1.8
         - name: shlink-web-client
           image: shlinkio/shlink-web-client:stable
@@ -9939,4 +9978,4 @@ entries:
     urls:
     - https://github.com/m11s-io/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-20T10:32:12.889337561Z"
+generated: "2026-12-20T10:32:40.821292309Z"
