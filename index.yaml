@@ -7461,6 +7461,32 @@ entries:
       artifacthub.io/category: ai-machine-learning
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
+    appVersion: 2026.5.0
+    created: "2026-12-20T10:32:48.874095491Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    description: Deploy OpenVINO Model Server for inference tasks including reranking,
+      embeddings, and text generation
+    digest: 742a8d127870a8d70ff547266e1c7808a7b0f9a899ddef3697ac0f7be3983af0
+    home: https://github.com/m11s-io/helm-charts/tree/main/charts/ovms
+    icon: https://raw.githubusercontent.com/m11s-io/helm-charts/main/charts/ovms/assets/icon.png
+    maintainers:
+    - name: m11s
+      url: https://github.com/m11s-io
+    name: ovms
+    sources:
+    - https://github.com/openvinotoolkit/model_server
+    - https://huggingface.co/OpenVINO
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/ovms-0.4.4/ovms-0.4.4.tgz
+    version: 0.4.4
+  - annotations:
+      artifacthub.io/category: ai-machine-learning
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
     appVersion: 2026.4.1
     created: "2026-11-03T14:30:26.435514081Z"
     dependencies:
@@ -9978,4 +10004,4 @@ entries:
     urls:
     - https://github.com/m11s-io/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-20T10:32:40.821292309Z"
+generated: "2026-12-20T10:32:48.874473563Z"
