@@ -2,7 +2,7 @@ image:
   # image.repository is the container image repository
   repository: m11s/comfyui
   # image.tag overrides the image tag; defaults to the chart appVersion
-  tag: "0.47.0-cuda@sha256:8c6c756a3f7822a4e1b22f42c5d4a0de171d169453ecd1c16ca56930bbc720af"
+  tag: "0.49.0-cuda@sha256:c333ff33792e7f30151382652e2a5278cb0b7d451745402418eea3cbff9db23f"
   # image.digest overrides tag when set
   digest: ""  # @schema pattern: ^(|sha256:[a-f0-9]{64})$
   # image.pullPolicy is the image pull policy
@@ -55,7 +55,7 @@ comfyMcp:
   enabled: false
   image:
     repository: m11s/comfy-mcp
-    tag: "0.11.0@sha256:16a3fff3acb44b772eec1c2d73f58458f06add382d39f35da016c0d98529b737"
+    tag: "0.11.0@sha256:6840817881ae912804ee17335609b610f7350de343a0212f49bcb2cefa075de7"
     pullPolicy: IfNotPresent
   service:
     type: ClusterIP
