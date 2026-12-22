@@ -105,7 +105,7 @@ uploadProxy:
   enabled: false
   image:
     repository: m11s/s3-upload-proxy
-    tag: "0.1.4@sha256:94bb702963b0bd05d00d75e72ede9ec2bd5df8ce7244c25fb09fb71a8903dd52"
+    tag: "0.1.4@sha256:284b502f4180fd2317b1fe50f559488bc72207bf6fd79f3cafc11f53f3730361"
     pullPolicy: IfNotPresent
   s3:
     # uploadProxy.s3.endpoint is the S3-compatible endpoint URL
