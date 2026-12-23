@@ -4,6 +4,6 @@ dependencies:
   version: 0.2.0
 - name: valkey
   repository: https://valkey.io/valkey-helm/
-  version: 1.0.0
-digest: sha256:10e13b23db46592d6a52cc75d76e772627a66d25abbaa5ff9dac0b6e0c5acec9
-generated: "2026-12-01T12:49:42.104376171Z"
+  version: 1.1.1
+digest: sha256:5a44fadd1de5dfd2b5afb9ac117e6723582340f0c8c086419b999f2fc7d56f10
+generated: "2026-12-23T13:51:02.443928429Z"
