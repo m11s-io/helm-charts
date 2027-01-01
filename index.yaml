@@ -10,6 +10,50 @@ entries:
           description: "Clarify backend selection, plugin configuration, and model-download behavior."
       artifacthub.io/images: |
         - name: comfyui
+          image: m11s/comfyui:0.49.1-cuda@sha256:044889c2126aa5cbdc8d773f83f2561e56cc159d71ad859fbcab7a713fe9f92b
+        - name: comfy-mcp
+          image: m11s/comfy-mcp:0.11.0@sha256:6840817881ae912804ee17335609b610f7350de343a0212f49bcb2cefa075de7
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/comfyanonymous/ComfyUI
+        - name: image source
+          url: https://github.com/m11s-io/docker-images
+      artifacthub.io/signKey: |
+        fingerprint: 6C1DF3F0731DDD4E9047086F039223E48A6FF51F
+        url: https://keys.openpgp.org/search?q=hello%40m11s.io
+    apiVersion: v2
+    appVersion: 0.49.1-cuda
+    created: "2027-01-01T14:59:56.905070155Z"
+    dependencies:
+    - name: m11s-common
+      repository: file://../common
+      version: 0.2.0
+    description: Deploy ComfyUI, a node-based visual AI engine for image and video
+      generation on GPU nodes
+    digest: a8fa6331c787c1ea19b44219142b24e3ef932a0b4cecbdbe69e9d97143c38eec
+    home: https://github.com/comfyanonymous/ComfyUI
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/comfyui.svg
+    maintainers:
+    - name: m11s
+      url: https://m11s.io
+    name: comfyui
+    sources:
+    - https://github.com/comfyanonymous/ComfyUI
+    - https://github.com/m11s-io/docker-images
+    - https://github.com/m11s-io/helm-charts
+    type: application
+    urls:
+    - https://github.com/m11s-io/helm-charts/releases/download/comfyui-0.14.8/comfyui-0.14.8.tgz
+    version: 0.14.8
+  - annotations:
+      artifacthub.io/category: ai-machine-learning
+      artifacthub.io/changes: |-
+        - kind: added
+          description: "Add a pinned ROCm scheduling example and AMD deployment and downloader tests."
+        - kind: changed
+          description: "Clarify backend selection, plugin configuration, and model-download behavior."
+      artifacthub.io/images: |
+        - name: comfyui
           image: m11s/comfyui:0.49.0-cuda@sha256:c333ff33792e7f30151382652e2a5278cb0b7d451745402418eea3cbff9db23f
         - name: comfy-mcp
           image: m11s/comfy-mcp:0.11.0@sha256:6840817881ae912804ee17335609b610f7350de343a0212f49bcb2cefa075de7
@@ -10089,4 +10133,4 @@ entries:
     urls:
     - https://github.com/m11s-io/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-22T14:03:37.347595897Z"
+generated: "2027-01-01T14:59:56.906071235Z"
