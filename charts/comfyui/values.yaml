@@ -2,7 +2,7 @@ image:
   # image.repository is the container image repository
   repository: m11s/comfyui
   # image.tag overrides the image tag; defaults to the chart appVersion
-  tag: "0.49.1-cuda@sha256:044889c2126aa5cbdc8d773f83f2561e56cc159d71ad859fbcab7a713fe9f92b"
+  tag: "0.49.2-cuda@sha256:d697d1203522ae8b55970e62e2a534e7a587f96620ce322f6b5c12f62c29d6c2"
   # image.digest overrides tag when set
   digest: ""  # @schema pattern: ^(|sha256:[a-f0-9]{64})$
   # image.pullPolicy is the image pull policy
